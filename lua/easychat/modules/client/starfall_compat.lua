@@ -21,4 +21,4 @@ hook.Add("ECPostAddText", TAG, function()
 	_G.SF.runningOps = previous_ops_state
 end)
 
-return "SF Compat"
+return "Совместимость с Starfall"

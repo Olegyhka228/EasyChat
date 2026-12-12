@@ -22,4 +22,4 @@ hook.Add("ECInitialized", "EasyChatModuleMsgHistory", function()
 	EasyChat.GUI.TextEntry.HistoryPos = 0
 end)
 
-return "Message History"
+return "История сообщений"

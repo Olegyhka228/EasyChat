@@ -22,7 +22,7 @@ local MAIN_TAB = {
 		end
 
 		self.BtnSwitch = self:Add("DButton")
-		self.BtnSwitch:SetText("Say")
+		self.BtnSwitch:SetText("Сказать")
 		self.BtnSwitch:SetFont("EasyChatFont")
 		self.BtnSwitch:SetTall(25)
 		self.BtnSwitch:SizeToContentsX(20)
@@ -32,9 +32,10 @@ local MAIN_TAB = {
 			local cur_mode = EasyChat.GetCurrentMode()
 			local cur_text = self:GetText()
 			local cur_font_size = draw.GetFontHeight("EasyChatFont")
-			if cur_font_size ~= old_font_size or cur_text ~= cur_mode.Name then
+			local mode_name = ({ Say = "Сказать", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[cur_mode.Name] or cur_mode.Name
+			if cur_font_size ~= old_font_size or cur_text ~= mode_name then
 				old_font_size = cur_font_size
-				self:SetText(cur_mode.Name)
+				self:SetText(mode_name)
 				self:SizeToContentsX(20)
 				self:InvalidateParent()
 			end
@@ -48,22 +49,23 @@ local MAIN_TAB = {
 		self.BtnSwitch.DoRightClick = function()
 			local switch_menu = DermaMenu()
 			for mode_index, mode in pairs(EasyChat.Modes) do
-				switch_menu:AddOption(mode.Name, function()
+				local display_name = ({ Say = "Сказать", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[mode.Name] or mode.Name
+				switch_menu:AddOption(display_name, function()
 					EasyChat.Mode = mode_index
 				end)
 			end
 			if EC_ALWAYS_LOCAL then
 				switch_menu:AddSpacer()
-				switch_menu:AddCVar("Default to local", EC_ALWAYS_LOCAL:GetName(), "1", "0")
+				switch_menu:AddCVar("Локальный чат по умолчанию", EC_ALWAYS_LOCAL:GetName(), "1", "0")
 			end
 			switch_menu:AddSpacer()
-			switch_menu:AddOption("Cancel", function() switch_menu:Remove() end)
+			switch_menu:AddOption("Отмена", function() switch_menu:Remove() end)
 			switch_menu:Open()
 		end
 
 		local use_new_text_entry = (EC_LEGACY_ENTRY and not EC_LEGACY_ENTRY:GetBool()) or not EC_LEGACY_ENTRY
 		self.TextEntry = self:Add((can_use_cef and use_new_text_entry) and "TextEntryX" or "TextEntryLegacy")
-		self.TextEntry:SetPlaceholderText("нафыркай что нибудь")
+		self.TextEntry:SetPlaceholderText("Нафыркай что нибудь")
 
 		self.EmotePicker = vgui.Create("ECEmotePicker")
 		self.EmotePicker:SetVisible(false)

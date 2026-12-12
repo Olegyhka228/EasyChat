@@ -116,4 +116,4 @@ end
 EasyChat.ChatHUD:RegisterEmoteProvider("ffz", get_ffz, 1)
 EasyChat.AddEmoteLookupTable("ffz", cache)
 
-return "FrankerFaceZ Global Emotes"
+return "Глобальные смайлы FrankerFaceZ"

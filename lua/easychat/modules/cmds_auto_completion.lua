@@ -24,7 +24,7 @@ end
 
 if CLIENT then
 	local EC_CMDS_SUGGESTIONS = CreateConVar("easychat_cmd_suggestions", "1", FCVAR_ARCHIVE, "Shows suggestions for commands")
-	EasyChat.RegisterConvar(EC_CMDS_SUGGESTIONS, "Displays command suggestions")
+	EasyChat.RegisterConvar(EC_CMDS_SUGGESTIONS, "Показывать подсказки для команд")
 
 	local color_white = color_white
 	local black_color = Color(0, 0, 0, 200)
@@ -61,11 +61,11 @@ if CLIENT then
 	if istable(_G.ulx) and istable(_G.ULib) then
 		local categories = ulx.cmdsByCategory
 		local ulx_args_lookup = {
-			[ULib.cmds.NumArg] = "Number",
+			[ULib.cmds.NumArg] = "Число",
 			[ULib.cmds.BoolArg] = "1/0",
-			[ULib.cmds.PlayersArg] = "Players",
-			[ULib.cmds.PlayerArg] = "Player",
-			[ULib.cmds.StringArg] = "Text",
+			[ULib.cmds.PlayersArg] = "Игроки",
+			[ULib.cmds.PlayerArg] = "Игрок",
+			[ULib.cmds.StringArg] = "Текст",
 		}
 
 		local function generate_ulx_cmds_lookup()
@@ -392,4 +392,4 @@ if CLIENT then
 	hook.Add("ECFactoryReset", hook_name, function() EC_CMDS_SUGGESTIONS:SetString(EC_CMDS_SUGGESTIONS:GetDefault()) end)
 end
 
-return "Commands Auto-Completion"
+return "Автодополнение команд"

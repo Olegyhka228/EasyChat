@@ -149,7 +149,8 @@ local PICKER = {
 				end
 
 				local emote_count = no_search and table.Count(lookup_table) or i
-				category:SetLabel(("%s (%d emotes)"):format(lookup_name, emote_count - 1))
+				local category_names = { bttv = "Смайлы BetterTTV", ffz = "Смайлы FrankerFaceZ", silkicons = "Иконки Silk", steam = "Смайлы Steam", twemojis = "Смайлы Twemoji" }
+				category:SetLabel(("%s (смайлов: %d)"):format(category_names[lookup_name] or lookup_name, emote_count - 1))
 				category:SetContents(category_panel)
 				self.Categories[lookup_name] = category
 			end

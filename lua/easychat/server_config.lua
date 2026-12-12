@@ -261,7 +261,7 @@ if SERVER then
 end
 
 if CLIENT then
-	local ADMIN_WARN = "You need to be an admin to do that"
+	local ADMIN_WARN = "Для этого нужны права администратора"
 
 	local config = default_config
 	config.ModuleIgnoreList = {}
@@ -327,7 +327,7 @@ if CLIENT then
 		emote_name = (emote_name or ""):Trim()
 		emote_size = tonumber(emote_size) or -1
 		emote_provider = (emote_provider or ""):Trim()
-		if #user_group == 0 then return false, "No usergroup specified" end
+		if #user_group == 0 then return false, "Не указана группа пользователей" end
 
 		net.Start(NET_WRITE_USER_GROUP)
 		net.WriteString(user_group)
@@ -357,7 +357,7 @@ if CLIENT then
 		if not LocalPlayer():IsAdmin() then return false, ADMIN_WARN end
 
 		tab_name = (tab_name or ""):Trim()
-		if #tab_name == 0 then return false, "No tab specified" end
+		if #tab_name == 0 then return false, "Не указана вкладка" end
 
 		net.Start(NET_WRITE_TAB)
 		net.WriteString(tab_name)
@@ -371,10 +371,10 @@ if CLIENT then
 		if not LocalPlayer():IsAdmin() then return false, ADMIN_WARN end
 
 		steam_id = (steam_id or ""):Trim()
-		if #steam_id == 0 then return false, "Invalid SteamID" end
+		if #steam_id == 0 then return false, "Неверный SteamID" end
 
 		title = (title or ""):Trim()
-		if #title == 0 then return false, "No title specified" end
+		if #title == 0 then return false, "Не указан титул" end
 
 		net.Start(NET_WRITE_PLY_TITLE)
 		net.WriteString(steam_id)
@@ -429,8 +429,8 @@ if CLIENT then
 
 	function config:WritePlayerName(ply, name)
 		if not LocalPlayer():IsAdmin() then return false, ADMIN_WARN end
-		if not IsValid(ply) then return false, "Invalid Player" end
-		if #name > 32 then return false, "Name Too Long" end
+		if not IsValid(ply) then return false, "Игрок не найден" end
+		if #name > 32 then return false, "Имя слишком длинное" end
 
 		net.Start(NET_WRITE_PLY_NAME)
 		net.WriteEntity(ply)

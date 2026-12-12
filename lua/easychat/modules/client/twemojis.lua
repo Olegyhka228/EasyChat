@@ -352,4 +352,4 @@ EasyChat.ChatHUD:RegisterPart("twemoji", twemoji_part)
 EasyChat.ChatHUD:RegisterEmoteProvider("twemojis", get_twemoji, 1)
 EasyChat.AddEmoteLookupTable("twemojis", cache)
 
-return "Twemojis"
+return "Смайлы Twemoji"

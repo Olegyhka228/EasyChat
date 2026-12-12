@@ -45,4 +45,4 @@ end
 EasyChat.ChatHUD:RegisterEmoteProvider("silkicons", get_silk)
 EasyChat.AddEmoteLookupTable("silkicons", cache)
 
-return "Silk Icons"
+return "Иконки Silk"

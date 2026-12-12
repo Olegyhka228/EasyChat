@@ -1,12 +1,12 @@
 local TAG = "EasyChatModuleIndicate"
 
 if CLIENT then
-    local EC_INDICATIONS = CreateConVar("easychat_indications", "1", FCVAR_ARCHIVE, "Allows you to indicate objects in the chat by pressing mouse3 and shift")
-    local EC_INDICATIONS_SHOW = CreateConVar("easychat_indications_show", "1", FCVAR_ARCHIVE, "Should we show indications or not")
-    local EC_INDICATIONS_TEAM = CreateConVar("easychat_indications_team", "1", FCVAR_ARCHIVE, "Show your indications only to your team")
-    EasyChat.RegisterConvar(EC_INDICATIONS, "Indicates objects when pressing mouse3 and shift")
-    EasyChat.RegisterConvar(EC_INDICATIONS_SHOW, "Shows indications from other players")
-    EasyChat.RegisterConvar(EC_INDICATIONS_TEAM, "Show your indications only to your team")
+    local EC_INDICATIONS = CreateConVar("easychat_indications", "1", FCVAR_ARCHIVE, "Позволяет отмечать объекты в чате нажатием средней кнопки мыши и Shift")
+    local EC_INDICATIONS_SHOW = CreateConVar("easychat_indications_show", "1", FCVAR_ARCHIVE, "Показывать отметки объектов")
+    local EC_INDICATIONS_TEAM = CreateConVar("easychat_indications_team", "1", FCVAR_ARCHIVE, "Показывать ваши отметки только команде")
+    EasyChat.RegisterConvar(EC_INDICATIONS, "Отмечать объекты в чате нажатием средней кнопки мыши и Shift")
+    EasyChat.RegisterConvar(EC_INDICATIONS_SHOW, "Показывать отметки других игроков")
+    EasyChat.RegisterConvar(EC_INDICATIONS_TEAM, "Показывать ваши отметки только команде")
 
     local function categorize_object(obj)
         local t = type(obj)
@@ -87,7 +87,7 @@ if CLIENT then
     }
 
     local INDICATION_DURATION = 5
-    local INDICATION_TEXT = " has indicated "
+    local INDICATION_TEXT = " отметил(а) "
     local green_color = Color(100, 230, 100)
     local gray_color = Color(200, 200, 200)
     local white_color = Color(255, 255, 255)
@@ -151,13 +151,15 @@ if CLIENT then
             end)
         end
 
-        local text = ("[Object: %s]"):format(category)
+        local category_names = { vehicle = "транспорт", weapon = "оружие", npc = "НИП", world = "мир", null = "неизвестный объект", prop = "объект", entity = "сущность" }
+        local category_name = category_names[category] or category
+        local text = ("[Объект: %s]"):format(category_name)
         if data.Name then
-            text = ("[Object: %s, Name: %s]"):format(category, data.Name)
+            text = ("[Объект: %s, имя: %s]"):format(category_name, data.Name)
         end
 
         if data.WorldPos then
-            text = "a position"
+            text = "место"
         end
 
         local interaction = EasyChat.CreateTextInteraction(text,  function()
@@ -170,7 +172,7 @@ if CLIENT then
             frame:SetTitle(text)
             frame:SetWide(400)
 
-            data["Indicated By"] = ply
+            data["Указал"] = ply
 
             for k, v in pairs(data) do
                 local line = frame:Add("DPanel")
@@ -183,7 +185,7 @@ if CLIENT then
                 lbl_key:DockMargin(5, 0, 0, 0)
                 lbl_key:SetTextColor(green_color)
                 lbl_key:SetFont("DermaDefault")
-                lbl_key:SetText(tostring(k))
+                lbl_key:SetText(({ Name = "Имя", Size = "Размер", Width = "Ширина", Height = "Высота", Position = "Положение", X = "X", Y = "Y", Entity = "Объект", ClassName = "Класс", ["Указал"] = "Указал" })[k] or tostring(k))
                 lbl_key:SetTall(25)
                 lbl_key:SetWide(100)
 
@@ -203,7 +205,7 @@ if CLIENT then
             local ok_btn = frame:Add("DButton")
             ok_btn:Dock(TOP)
             ok_btn:SetTall(25)
-            ok_btn:SetText("OK")
+            ok_btn:SetText("ОК")
             ok_btn.DoClick = function()
                 frame:Close()
             end
@@ -362,7 +364,7 @@ if SERVER then
         end,
         world = function(_, data)
             data.Name = game.GetMap()
-            data.Gamemode = (GM or GAMEMODE).Name or "Unknown"
+            data.Gamemode = (GM or GAMEMODE).Name or "Неизвестно"
             data.Players = player.GetCount()
             data.MaxPlayers = game.MaxPlayers()
             data.Uptime = string.NiceTime(CurTime())
@@ -446,4 +448,4 @@ if SERVER then
     end)
 end
 
-return "Indicate"
+return "Указатели"

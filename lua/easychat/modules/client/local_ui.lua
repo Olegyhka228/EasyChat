@@ -18,7 +18,7 @@ end
 
 panel:SetWide(150)
 panel.old_paint = panel.Paint
-local panel_title = "Message Receivers"
+local panel_title = "Получатели сообщения"
 local ec_cvar_dist = GetConVar("easychat_local_msg_distance")
 function panel:Paint(w, h)
 	if not EasyChat.IsOpened() then return end
@@ -64,4 +64,4 @@ end
 
 EasyChat.GUI.LocalPanel = panel
 
-return "Local Message UI"
+return "Интерфейс локальных сообщений"

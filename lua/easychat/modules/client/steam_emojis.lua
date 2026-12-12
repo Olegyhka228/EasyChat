@@ -132,4 +132,4 @@ end
 EasyChat.ChatHUD:RegisterEmoteProvider("steam", get_steam_emote)
 EasyChat.AddEmoteLookupTable("steam", cache)
 
-return "Steam Emojis"
+return "Смайлы Steam"

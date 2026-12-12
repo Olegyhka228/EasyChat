@@ -511,14 +511,14 @@ if SERVER then
 		if ply.ECHasVersionWarned then return end
 
 		if is_outdated and EC_VERSION_WARNING:GetBool() then
-			local msg_components = { COLOR_GRAY, "The server is running an", COLOR_RED, " outdated ", COLOR_GRAY, "version of", COLOR_RED, " EasyChat" }
+			local msg_components = { COLOR_GRAY, "На сервере установлена", COLOR_RED, " устаревшая ", COLOR_GRAY, "версия", COLOR_RED, " EasyChat" }
 			if old_version and new_version then
-				table.Add(msg_components, { COLOR_GRAY, " (current: ", COLOR_RED, old_version, COLOR_GRAY, " | newest: ", COLOR_RED, new_version, COLOR_GRAY, ")." })
+				table.Add(msg_components, { COLOR_GRAY, " (текущая: ", COLOR_RED, old_version, COLOR_GRAY, " | последняя: ", COLOR_RED, new_version, COLOR_GRAY, ")." })
 			else
 				table.Add(msg_components, { COLOR_GRAY, "." })
 			end
 
-			table.insert(msg_components, "\nConsider updating.")
+			table.insert(msg_components, "\nРекомендуем обновить EasyChat.")
 			EasyChat.PlayerAddText(ply, unpack(msg_components))
 		elseif is_new_version then
 			ply:SendLua([[cookie.Delete("ECChromiumWarn")]])
@@ -533,7 +533,7 @@ if CLIENT then
 	local LINK_COLOR = Color(68, 151, 206)
 	EasyChat.LinkColor = LINK_COLOR
 	local UNKNOWN_COLOR = Color(110, 247, 177)
-	local UPLOADING_TEXT = "[uploading image...]"
+	local UPLOADING_TEXT = "[Загрузка изображения...]"
 
 	-- general
 	local EC_ENABLE = CreateConVar("easychat_enable", "1", {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Use easychat or not")
@@ -548,7 +548,7 @@ if CLIENT then
 	-- misc
 	local EC_SECONDARY = CreateConVar("easychat_secondary_mode", "team", FCVAR_ARCHIVE, "Opens the chat in the selected mode with the secondary chat bind")
 	local EC_ALWAYS_LOCAL = CreateConVar("easychat_always_local", "0", FCVAR_ARCHIVE, "Should we always type in local chat by default")
-	local EC_ONLY_LOCAL = CreateConVar("easychat_only_local", "0", FCVAR_ARCHIVE, "Only receive local messages")
+	local EC_ONLY_LOCAL = CreateConVar("easychat_only_local", "0", FCVAR_ARCHIVE, "Получать только локальные сообщения")
 	local _ = CreateConVar("easychat_local_msg_distance", "300", {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Set the maximum distance for users to receive local messages", 150, 1000)
 	local EC_TICK_SOUND = CreateConVar("easychat_tick_sound", "0", FCVAR_ARCHIVE, "Should a tick sound be played on new messages or not")
 	local EC_USE_ME = CreateConVar("easychat_use_me", "0", FCVAR_ARCHIVE, [[Should the chat display your name or "me"]])
@@ -701,7 +701,7 @@ if CLIENT then
 	load_chatbox_colors()
 
 	local default_chat_mode = {
-		Name = "Say",
+		Name = "Сказать",
 		Callback = function(text) EasyChat.SendGlobalMessage(text, false, false) end,
 	}
 
@@ -1035,7 +1035,7 @@ if CLIENT then
 		frame.TextEntry = text_entry
 
 		local btn = frame:Add("DButton")
-		btn:SetText("Confirm")
+		btn:SetText("Подтвердить")
 		btn:SetTextColor(EasyChat.TextColor)
 		btn:SetTall(25)
 		btn:Dock(BOTTOM)
@@ -1107,7 +1107,7 @@ if CLIENT then
 		frame.Message = lbl
 
 		local btn_ok = frame:Add("DButton")
-		btn_ok:SetText(data.ok_text or "Ok")
+		btn_ok:SetText(data.ok_text or "ОК")
 		btn_ok:Dock(LEFT)
 		btn_ok:SetSize(90, 50)
 		btn_ok.DoClick = function()
@@ -1119,7 +1119,7 @@ if CLIENT then
 		frame.OkButton = btn_ok
 
 		local btn_cancel = frame:Add("DButton")
-		btn_cancel:SetText(data.cancel_text or "Cancel")
+		btn_cancel:SetText(data.cancel_text or "Отмена")
 		btn_cancel:Dock(RIGHT)
 		btn_cancel:SetSize(90, 50)
 		btn_cancel.DoClick = function() frame:Close() end
@@ -1963,7 +1963,7 @@ if CLIENT then
 				local text_entry = EasyChat.GetMainTextEntry()
 				if IsValid(text_entry) then
 					local command = text:Split(" ")[1]
-					text_entry:TriggerBlink(("'%s' IS BLOCKED! USE THE CONSOLE!"):format(command))
+					text_entry:TriggerBlink(("Команда '%s' заблокирована! Используйте консоль!"):format(command))
 				end
 
 				return
@@ -2310,7 +2310,8 @@ if CLIENT then
 				-- in case we get overriden
 				EasyChat.RemoveTab(name)
 
-				local tab = chatbox_frame.Tabs:AddSheet(name, panel, icon)
+				local tab_display_name = ({ Global = "Общий чат", Admin = "Администраторы", DM = "Личные сообщения", Macros = "Макросы" })[name] or name
+				local tab = chatbox_frame.Tabs:AddSheet(tab_display_name, panel, icon)
 				tab.Tab.Name = name
 				tab.Tab:SetFont("EasyChatFont")
 				tab.Tab:SetTextColor(color_white)
@@ -2416,7 +2417,7 @@ if CLIENT then
 					end
 
 					global_tab.RichText:AppendText(history)
-					local historynotice = "\n^^^^^ Last Session History ^^^^^\n\n"
+					local historynotice = "\n^^^^^ История с прошлого сеанса ^^^^^\n\n"
 					global_tab.RichText:AppendText(historynotice)
 				end
 			end
@@ -2585,7 +2586,7 @@ if CLIENT then
 						self:SetText(cur_text:Replace(UPLOADING_TEXT, ""))
 					end
 
-					notification.AddLegacy("Image upload failed, check your console", NOTIFY_ERROR, 3)
+					notification.AddLegacy("Не удалось загрузить изображение. Подробности смотрите в консоли.", NOTIFY_ERROR, 3)
 					surface.PlaySound("buttons/button11.wav")
 				else
 					if queued_upload then
@@ -2635,8 +2636,8 @@ if CLIENT then
 
 			local steam_id64 = util.SteamIDTo64(steam_id)
 			local ply_menu = DermaMenu()
-			ply_menu:AddOption("Set Title", function()
-				local frame = EasyChat.AskForInput("Set Title", function(title)
+			ply_menu:AddOption("Установить титул", function()
+				local frame = EasyChat.AskForInput("Установить титул", function(title)
 					local succ, err = EasyChat.Config:WritePlayerTitle(steam_id, title)
 					if not succ then
 						notification.AddLegacy(err, NOTIFY_ERROR, 3)
@@ -2680,7 +2681,7 @@ if CLIENT then
 				end
 			end):SetImage("icon16/shield.png")
 
-			ply_menu:AddOption("Remove Title", function()
+			ply_menu:AddOption("Убрать титул", function()
 				local succ, err = EasyChat.Config:DeletePlayerTitle(steam_id)
 				if not succ then
 					notification.AddLegacy(err, NOTIFY_ERROR, 3)
@@ -2690,8 +2691,8 @@ if CLIENT then
 
 			local ply = player.GetBySteamID(steam_id)
 			if IsValid(ply) then
-				ply_menu:AddOption("Set Name", function()
-					local frame = EasyChat.AskForInput("Set Name", function(name)
+				ply_menu:AddOption("Установить имя", function()
+					local frame = EasyChat.AskForInput("Установить имя", function(name)
 						local succ, err = EasyChat.Config:WritePlayerName(ply, name)
 						if not succ then
 							notification.AddLegacy(err, NOTIFY_ERROR, 3)
@@ -2704,52 +2705,52 @@ if CLIENT then
 
 			ply_menu:AddSpacer()
 
-			ply_menu:AddOption("Open Steam Profile", function() EasyChat.OpenURL("https://steamcommunity.com/profiles/" .. steam_id64) end)
-			ply_menu:AddOption("Copy Name", function()
+			ply_menu:AddOption("Открыть профиль Steam", function() EasyChat.OpenURL("https://steamcommunity.com/profiles/" .. steam_id64) end)
+			ply_menu:AddOption("Копировать имя", function()
 				SetClipboardText(ply_name)
-				notification.AddLegacy("Copied player name", NOTIFY_GENERIC, 3)
+				notification.AddLegacy("Имя игрока скопировано", NOTIFY_GENERIC, 3)
 			end)
 
-			ply_menu:AddOption("Copy SteamID", function()
+			ply_menu:AddOption("Копировать SteamID", function()
 				SetClipboardText(steam_id)
-				notification.AddLegacy("Copied player SteamID", NOTIFY_GENERIC, 3)
+				notification.AddLegacy("SteamID игрока скопирован", NOTIFY_GENERIC, 3)
 			end)
 
-			ply_menu:AddOption("Copy SteamID64", function()
+			ply_menu:AddOption("Копировать SteamID64", function()
 				SetClipboardText(steam_id64)
-				notification.AddLegacy("Copied player SteamID64", NOTIFY_GENERIC, 3)
+				notification.AddLegacy("SteamID64 игрока скопирован", NOTIFY_GENERIC, 3)
 			end)
 
 			-- we dont use IsBlockedPlayer because it could return true if its a Steam block
 			if EasyChat.BlockedPlayers[steam_id] then
-				ply_menu:AddOption("Unblock Player", function() EasyChat.UnblockPlayer(steam_id) end)
+				ply_menu:AddOption("Разблокировать игрока", function() EasyChat.UnblockPlayer(steam_id) end)
 			else
-				ply_menu:AddOption("Block Player", function() EasyChat.BlockPlayer(steam_id) end)
+				ply_menu:AddOption("Заблокировать игрока", function() EasyChat.BlockPlayer(steam_id) end)
 			end
 
 			ply_menu:AddSpacer()
 
-			ply_menu:AddOption("Cancel", function() ply_menu:Remove() end)
+			ply_menu:AddOption("Отмена", function() ply_menu:Remove() end)
 			ply_menu:Open()
 		end
 
 		local function handle_steam_id(steam_id)
 			local id_menu = DermaMenu()
 			local steam_id64 = util.SteamIDTo64(steam_id)
-			id_menu:AddOption("Open Steam Profile", function() EasyChat.OpenURL("https://steamcommunity.com/profiles/" .. steam_id64) end)
-			id_menu:AddOption("Copy SteamID", function() SetClipboardText(steam_id) end)
-			id_menu:AddOption("Copy SteamID64", function() SetClipboardText(steam_id64) end)
+			id_menu:AddOption("Открыть профиль Steam", function() EasyChat.OpenURL("https://steamcommunity.com/profiles/" .. steam_id64) end)
+			id_menu:AddOption("Копировать SteamID", function() SetClipboardText(steam_id) end)
+			id_menu:AddOption("Копировать SteamID64", function() SetClipboardText(steam_id64) end)
 
 			-- we dont use IsBlockedPlayer because it could return true if its a Steam block
 			if EasyChat.BlockedPlayers[steam_id] then
-				id_menu:AddOption("Unblock Player", function() EasyChat.UnblockPlayer(steam_id) end)
+				id_menu:AddOption("Разблокировать игрока", function() EasyChat.UnblockPlayer(steam_id) end)
 			else
-				id_menu:AddOption("Block Player", function() EasyChat.BlockPlayer(steam_id) end)
+				id_menu:AddOption("Заблокировать игрока", function() EasyChat.BlockPlayer(steam_id) end)
 			end
 
 			id_menu:AddSpacer()
 
-			id_menu:AddOption("Cancel", function() id_menu:Remove() end)
+			id_menu:AddOption("Отмена", function() id_menu:Remove() end)
 			id_menu:Open()
 		end
 
@@ -3047,7 +3048,7 @@ if CLIENT then
 			if chat_text_type == "servermsg" and EC_SERVER_MSG:GetBool() then
 				local cvar_name, cvar_value = text:match("^Server cvar '([a-zA-Z_]+)' changed to (.+)$")
 				if cvar_name and cvar_value then
-					chat.AddText(COLOR_GRAY, "Server ", COLOR_RED, cvar_name, COLOR_GRAY, " changed to ", COLOR_RED, cvar_value)
+					chat.AddText(COLOR_GRAY, "Сервер: ", COLOR_RED, cvar_name, COLOR_GRAY, " изменён на ", COLOR_RED, cvar_value)
 				else
 					chat.AddText(COLOR_GRAY, text)
 				end
@@ -3185,7 +3186,7 @@ if CLIENT then
 
 			-- a clipboard image being uploaded
 			if uploading then
-				lines[#lines + 1] = "uploading image..."
+				lines[#lines + 1] = "Загружается изображение…"
 			end
 
 			-- messages held while their urls resolve / images classify
@@ -3197,8 +3198,8 @@ if CLIENT then
 				end
 				if n > 0 then
 					lines[#lines + 1] = n == 1
-						and "1 message is still processing"
-						or (n .. " messages are still processing")
+						and "Обрабатывается сообщение…"
+						or ("Обрабатываются сообщения: " .. n .. "…")
 				end
 			end
 
@@ -3259,9 +3260,9 @@ if CLIENT then
 
 		if jit.arch == "x64" and not cookie.GetString("ECChromiumWarn") then
 			-- warn related to chromium regression
-			EasyChat.AddText(EasyChat.GUI.RichText, COLOR_RED, "IF YOU ARE HAVING TROUBLES TO TYPE SOME CHARACTERS PLEASE TYPE", color_white, " easychat_legacy_entry 1 ",
-			COLOR_RED, "OR" ,color_white, " easychat_non_qwerty 1", COLOR_RED, "IN YOUR CONSOLE. THE ISSUE IS DUE TO A REGRESSION IN CHROMIUM. MORE INFO HERE: https://github.com/Facepunch/garrysmod-issues/issues/4414\n"
-			.. "IF YOU STILL HAVE ISSUES PLEASE DO REPORT THEM HERE: https://github.com/Earu/EasyChat/issues")
+			EasyChat.AddText(EasyChat.GUI.RichText, COLOR_RED, "Если некоторые символы не вводятся, выполните команды", color_white, " easychat_legacy_entry 1 ",
+			COLOR_RED, "или" ,color_white, " easychat_non_qwerty 1", COLOR_RED, " В консоли. Проблема связана с ошибкой Chromium. Подробнее: https://github.com/Facepunch/garrysmod-issues/issues/4414\n"
+			.. "Если проблема останется, сообщите о ней здесь: https://github.com/Earu/EasyChat/issues")
 			cookie.Set("ECChromiumWarn", "1")
 		end
 
@@ -3296,7 +3297,7 @@ if CLIENT then
 		msg_components = msg_components or {}
 
 		table.insert(msg_components, COLOR_DEAD)
-		table.insert(msg_components, "*DEAD* ")
+		table.insert(msg_components, "*МЁРТВ* ")
 
 		return msg_components
 	end
@@ -3305,7 +3306,7 @@ if CLIENT then
 		msg_components = msg_components or {}
 
 		table.insert(msg_components, COLOR_LOCAL)
-		table.insert(msg_components, "(Local) ")
+		table.insert(msg_components, "(Локальный) ")
 
 		return msg_components
 	end
@@ -3314,7 +3315,7 @@ if CLIENT then
 		msg_components = msg_components or {}
 
 		table.insert(msg_components, COLOR_TEAM)
-		table.insert(msg_components, "(Team) ")
+		table.insert(msg_components, "(Команда) ")
 
 		return msg_components
 	end
@@ -3333,7 +3334,7 @@ if CLIENT then
 
 				local text_entry = EasyChat.GetMainTextEntry()
 				if IsValid(text_entry) then
-					text_entry:TriggerBlink("TOO BIG")
+					text_entry:TriggerBlink("СЛИШКОМ ДЛИННОЕ")
 				end
 
 				return false

@@ -1,4 +1,4 @@
-if gmod.GetGamemode().Name ~= "DarkRP" then return "DarkRP Compat" end
+if gmod.GetGamemode().Name ~= "DarkRP" then return "Совместимость с DarkRP" end
 
 local color_white = color_white
 
@@ -49,4 +49,4 @@ hook.Add("ECPostInitialized", "EasyChatModuleDarkRP", function()
 	end
 end)
 
-return "DarkRP Compat"
+return "Совместимость с DarkRP"

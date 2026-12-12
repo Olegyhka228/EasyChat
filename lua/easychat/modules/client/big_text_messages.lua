@@ -52,4 +52,4 @@ hook.Add("OnPlayerChat", "EasyChatModuleBigChatText", function(ply, msg, is_team
 	return true
 end)
 
-return "Big Chat Text"
+return "Крупный текст в чате"

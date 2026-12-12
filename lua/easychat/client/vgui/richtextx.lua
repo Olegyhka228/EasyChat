@@ -11,7 +11,7 @@ local function open_image_viewer(url)
 
 	local frame = EasyChat.CreateFrame()
 	EasyChat.ImageViewer = frame
-	frame:SetTitle("Image")
+	frame:SetTitle("Изображение")
 	frame:SetSize(math.floor(ScrW() * 0.4), math.floor(ScrH() * 0.4))
 	frame:Center()
 	frame:MakePopup()
@@ -31,7 +31,7 @@ local function open_image_viewer(url)
 		frame:Center()
 	end)
 
-	html:AddFunction("viewer", "Close", function()
+	html:AddFunction("viewer", "Закрыть", function()
 		if IsValid(frame) then frame:Remove() end
 	end)
 
@@ -121,23 +121,23 @@ function PANEL:Init()
 	self:AddInternalCallback("GetFindText", function() return self.FindText end)
 
 	local function find_text()
-		EasyChat.AskForInput("Find", function(input)
+		EasyChat.AskForInput("Найти", function(input)
 			self.FindText = input
 			self:QueueJavascript("RichTextX.GetFindText(window.find);")
 		end, false)
 	end
-	self:AddInternalCallback("Find", find_text)
+	self:AddInternalCallback("Найти", find_text)
 
 	self:AddInternalCallback("OnRightClick", function(selected_text)
 		local copy_menu = DermaMenu()
-		copy_menu:AddOption("Copy", function() SetClipboardText(selected_text) end)
-		copy_menu:AddOption("Find", find_text)
+		copy_menu:AddOption("Копировать", function() SetClipboardText(selected_text) end)
+		copy_menu:AddOption("Найти", find_text)
 		copy_menu:AddSpacer()
 		-- setting the textContent node of the richtext clears all the children and replaces it
 		-- with a single text node, it also doesnt invoke chromium HTML parser which is relatively fast
-		copy_menu:AddOption("Clear Chatlog", function() self:QueueJavascript([[RICHTEXT.textContent = "";]]) end)
+		copy_menu:AddOption("Очистить историю чата", function() self:QueueJavascript([[RICHTEXT.textContent = "";]]) end)
 		copy_menu:AddSpacer()
-		copy_menu:AddOption("Cancel", function() copy_menu:Remove() end)
+		copy_menu:AddOption("Отмена", function() copy_menu:Remove() end)
 		copy_menu:Open()
 	end)
 
@@ -147,10 +147,10 @@ function PANEL:Init()
 
 	self:AddInternalCallback("OnImageRightClick", function(url)
 		local image_menu = DermaMenu()
-		image_menu:AddOption("Open in browser", function() EasyChat.OpenURL(url) end)
-		image_menu:AddOption("Copy", function() SetClipboardText(url) end)
+		image_menu:AddOption("Открыть в браузере", function() EasyChat.OpenURL(url) end)
+		image_menu:AddOption("Копировать", function() SetClipboardText(url) end)
 		image_menu:AddSpacer()
-		image_menu:AddOption("Cancel", function() image_menu:Remove() end)
+		image_menu:AddOption("Отмена", function() image_menu:Remove() end)
 		image_menu:Open()
 	end)
 

@@ -1168,7 +1168,7 @@ if CLIENT then
 	function EasyChat.BlockPlayer(steam_id)
 		EasyChat.BlockedPlayers[steam_id] = true
 		file.Write(BLOCKED_PLAYERS_PATH, util.TableToJSON(EasyChat.BlockedPlayers))
-		notification.AddLegacy("Blocked user: " .. steam_id, NOTIFY_GENERIC, 5)
+		notification.AddLegacy("Пользователь заблокирован: " .. steam_id, NOTIFY_GENERIC, 5)
 
 		net.Start(NET_SYNC_BLOCKED)
 		net.WriteBool(true)
@@ -1182,7 +1182,7 @@ if CLIENT then
 	function EasyChat.UnblockPlayer(steam_id)
 		EasyChat.BlockedPlayers[steam_id] = nil
 		file.Write(BLOCKED_PLAYERS_PATH, util.TableToJSON(EasyChat.BlockedPlayers))
-		notification.AddLegacy("Unblocked user: " .. steam_id, NOTIFY_UNDO, 5)
+		notification.AddLegacy("Пользователь разблокирован: " .. steam_id, NOTIFY_UNDO, 5)
 
 		net.Start(NET_SYNC_BLOCKED)
 		net.WriteBool(true)

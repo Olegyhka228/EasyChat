@@ -4,4 +4,4 @@ if engine.ActiveGamemode() == "terrortown" then
 	end)
 end
 
-return "Terrortown Compat"
+return "Совместимость с TTT"

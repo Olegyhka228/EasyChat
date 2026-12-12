@@ -55,8 +55,8 @@ function translator:IsOllamaOutdated()
 end
 
 function translator:GetOllamaOutdatedText()
-	return ("gm_ollama binary is outdated (%s), update it to %s or newer and restart the game"):format(
-		_G.Ollama and _G.Ollama.VERSION or ("older than " .. self.MIN_OLLAMA_VERSION),
+	return ("Бинарный модуль gm_ollama устарел (%s). Обновите его до версии %s или новее и перезапустите игру."):format(
+		_G.Ollama and _G.Ollama.VERSION or ("старее " .. self.MIN_OLLAMA_VERSION),
 		self.MIN_OLLAMA_VERSION
 	)
 end

@@ -46,7 +46,7 @@ if CLIENT then
 			self.DMList = self:Add("DListView")
 			self.DMList:SetWide(100)
 			self.DMList:Dock(LEFT)
-			self.DMList:AddColumn("Chats")
+			self.DMList:AddColumn("Чаты")
 			self.DMList.OnRowSelected = function(self, index, row)
 				local ply = row.Player
 				if IsValid(ply) then
@@ -161,13 +161,13 @@ if CLIENT then
 			if EC_HISTORY:GetBool() then
 				local history = EasyChat.ReadFromHistory(id64)
 				if EasyChat.IsStringEmpty(history) then
-					EasyChat.AddText(richtext, "This is the beginning of your conversation!\n\n")
+					EasyChat.AddText(richtext, "Это начало вашей переписки!\n\n")
 				else
 					richtext:AppendText(history) -- so we do not log twice
-					richtext:AppendText("\n^^^^^ Last Session History ^^^^^\n\n")
+					richtext:AppendText("\n^^^^^ История с прошлого сеанса ^^^^^\n\n")
 				end
 			else
-				EasyChat.AddText(richtext, "This is the beginning of your conversation!\n\n")
+				EasyChat.AddText(richtext, "Это начало вашей переписки!\n\n")
 			end
 
 			return chat
@@ -204,7 +204,7 @@ if CLIENT then
 				net.WriteString(message)
 				net.SendToServer()
 			else
-				EasyChat.AddText(chat.RichText, "The player you are trying to message is not on the server anymore!")
+				EasyChat.AddText(chat.RichText, "Игрок, которому вы пишете, больше не находится на сервере!")
 			end
 
 			self.TextEntry:SetText("")
@@ -212,7 +212,7 @@ if CLIENT then
 		Notify = function(self, chat, message)
 			chat.NewMessages = chat.NewMessages + 1
 			EasyChat.FlashTab("DM")
-			_G.chat.AddText(color_white, "[DM | ", chat.Player, color_white, "] " .. message)
+			_G.chat.AddText(color_white, "[Личные сообщения | ", chat.Player, color_white, "] " .. message)
 		end,
 		Think = function(self)
 			for _, chat in pairs(self.Chats) do
@@ -307,4 +307,4 @@ if CLIENT then
 	EasyChat.SetFocusForOn("DM", dmtab.TextEntry)
 end
 
-return "Direct Messages"
+return "Личные сообщения"

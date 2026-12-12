@@ -85,4 +85,4 @@ EasyChat.RegisterCTRLShortcut(KEY_DELETE, function(_, full_str, pos)
 	return str .. chunk, pos
 end)
 
-return "Keyboard Shortcuts"
+return "Горячие клавиши"
