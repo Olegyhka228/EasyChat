@@ -182,7 +182,7 @@ if CLIENT then
 
 		local formatted_id = (" (%s) "):format(network_id)
 		if is_join then
-			chat.AddText(green_color, " ● ", ply_col, name, gray_color, formatted_id, white_color, "зашел на сервере")
+			chat.AddText(green_color, " ● ", ply_col, name, gray_color, formatted_id, white_color, "зашел на сервер")
 
 			if last_seen_diff == -1 then
 				chat.AddText(black_color, " ▸ ", white_color, "Зашёл на сервер ", cyan_color, "впервые", white_color, "!")

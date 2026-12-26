@@ -1950,9 +1950,11 @@ if CLIENT then
 		ec_ctrl_shortcuts = {}
 		ec_alt_shortcuts = {}
 
+		--[[
 		EasyChat.AddMode("Team", function(text)
 			EasyChat.SendGlobalMessage(text, true, false)
 		end)
+		]]
 
 		EasyChat.AddMode("Local", function(text)
 			EasyChat.SendGlobalMessage(text, false, true)
@@ -2946,7 +2948,7 @@ if CLIENT then
 				open_chatbox(false, key_to_chat_mode())
 				return true
 			elseif bind == "messagemode2" then
-				open_chatbox(true)
+				open_chatbox(false, 1)
 				return true
 			end
 		end)
