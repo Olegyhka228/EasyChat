@@ -701,7 +701,7 @@ if CLIENT then
 	load_chatbox_colors()
 
 	local default_chat_mode = {
-		Name = "Сказать",
+		Name = "Общий чат",
 		Callback = function(text) EasyChat.SendGlobalMessage(text, false, false) end,
 	}
 
@@ -828,7 +828,7 @@ if CLIENT then
 				EasyChat.Mode = requested_mode
 			else
 				if EC_ALWAYS_LOCAL:GetBool() then
-					EasyChat.Mode = 2
+					EasyChat.Mode = 1
 				else
 					EasyChat.Mode = 0
 				end

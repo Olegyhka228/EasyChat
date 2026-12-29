@@ -229,7 +229,7 @@ local function draw_voice_ring(ply)
 end
 
 hook.Add("PostDrawTranslucentRenderables", TAG, function()
-	if not EC_VOICE_RINGS:GetBool() then return end
+	if (not EC_VOICE_RINGS:GetBool()) or true then return end
 
 	for _, ply in ipairs(player.GetAll()) do
 		draw_voice_ring(ply)

@@ -22,7 +22,7 @@ local MAIN_TAB = {
 		end
 
 		self.BtnSwitch = self:Add("DButton")
-		self.BtnSwitch:SetText("Сказать")
+		self.BtnSwitch:SetText("Общий чат")
 		self.BtnSwitch:SetFont("EasyChatFont")
 		self.BtnSwitch:SetTall(25)
 		self.BtnSwitch:SizeToContentsX(20)
@@ -32,7 +32,7 @@ local MAIN_TAB = {
 			local cur_mode = EasyChat.GetCurrentMode()
 			local cur_text = self:GetText()
 			local cur_font_size = draw.GetFontHeight("EasyChatFont")
-			local mode_name = ({ Say = "Сказать", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[cur_mode.Name] or cur_mode.Name
+			local mode_name = ({ Say = "Общий чат", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[cur_mode.Name] or cur_mode.Name
 			if cur_font_size ~= old_font_size or cur_text ~= mode_name then
 				old_font_size = cur_font_size
 				self:SetText(mode_name)
@@ -49,7 +49,7 @@ local MAIN_TAB = {
 		self.BtnSwitch.DoRightClick = function()
 			local switch_menu = DermaMenu()
 			for mode_index, mode in pairs(EasyChat.Modes) do
-				local display_name = ({ Say = "Сказать", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[mode.Name] or mode.Name
+				local display_name = ({ Say = "Общий чат", Team = "Команда", Local = "Локальный чат", Console = "Консоль", Admin = "Админ чат" })[mode.Name] or mode.Name
 				switch_menu:AddOption(display_name, function()
 					EasyChat.Mode = mode_index
 				end)
